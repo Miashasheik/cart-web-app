@@ -1,17 +1,30 @@
 apiVersion: v1
-kind: Pod
+kind: pod
 metadata:
   name: cart
-  labels:
-    app: cart
 spec:
-  containers:
-    - name: cart
-      image: maahirasheik/k8s-cart:v1
-      ports:
-        - containerPort: 8080
-      envFrom:
-        - configMapRef:
-            name: cart-config
-        - secretRef:
-            name: cart-secret
+  replicas: 2
+
+  selector:
+    matchLabels:
+      app: cart
+
+  template:
+    metadata:
+      labels:
+        app: cart
+
+    spec:
+      containers:
+        - name: cart
+          image: maahirasheik/k8s-cart:v1
+
+          ports:
+            - containerPort: 8080
+
+          envFrom:
+            - configMapRef:
+                name: cart-config
+
+            - secretRef:
+                name: cart-secret
