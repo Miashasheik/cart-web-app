@@ -3,7 +3,7 @@ kind: Service
 metadata:
   name: cart-service
 spec:
-  type: NodePort
+  type: ClusterIp
 
   selector:
     app: cart
