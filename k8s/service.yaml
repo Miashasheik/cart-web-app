@@ -3,12 +3,9 @@ kind: Service
 metadata:
   name: cart-service
 spec:
-  type: ClusterIp
-
+  type: ClusterIP
   selector:
     app: cart
-
   ports:
     - port: 80
       targetPort: 8080
-      nodePort: 30080
